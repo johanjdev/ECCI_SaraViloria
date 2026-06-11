@@ -1,0 +1,134 @@
+
+/* ===== BASE ===== */
+
+html, body {
+  height: 100%;
+  background: rgb(40, 44, 32);
+  overflow: hidden; /* sin scroll general */
+  font-family: 'Inter', sans-serif;
+  color: #b2c73a;
+}
+
+.site-wrapper {
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ===== HEADER ===== */
+
+.brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  color: #dde1d2;
+}
+
+.brand span {
+  color: #b2c73a;
+}
+
+/* ===== GALERÍA ===== */
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #5a6128;
+  border-radius: 4px;
+  cursor: pointer;
+
+  height: 150px;
+  transition: .2s ease;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.7) brightness(.85);
+  transition: .3s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+  filter: saturate(1) brightness(1);
+}
+
+/* ===== GLOSARIO ===== */
+
+.glossary-box {
+  background: rgb(48, 53, 38);
+  border: 1px solid #5a6128;
+  border-left: 3px solid #b2c73a;
+  padding: 1rem;
+
+  height: calc(100vh - 90px);
+  overflow-y: auto;
+}
+
+.glossary div {
+  font-size: .75rem;
+  line-height: 1.6;
+  margin-bottom: .8rem;
+}
+
+/* ===== MODAL PEQUEÑO ===== */
+
+.img-modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 6rem;
+  background: rgba(0,0,0,.4);
+  z-index: 9999;
+}
+
+.img-modal.active {
+  display: flex;
+}
+
+.modal-box {
+  background: rgb(48, 53, 38);
+  border: 1px solid #5a6128;
+  border-left: 3px solid #b2c73a;
+
+  width: min(450px, 90%);
+  padding: 1rem;
+
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: .5rem;
+  right: .7rem;
+  background: none;
+  border: none;
+  color: #b2c73a;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 992px) {
+
+  html, body {
+    overflow-y: auto; /* móvil con scroll */
+  }
+
+  .site-wrapper {
+    height: auto;
+  }
+
+  .glossary-box {
+    height: auto;
+    max-height: 400px;
+  }
+
+}
+
+  /* Footer */
+  .footer-text {
+    text-align: center;
+  }
