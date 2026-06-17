@@ -11,7 +11,6 @@
 /* ── Base ── */
 html, body {
   height: 100%;
-  overflow: hidden;
   background: var(--bg);
   font-family: 'Inter', sans-serif;
   color: var(--col-body);
@@ -19,7 +18,8 @@ html, body {
 
 /* ── Wrapper principal ── */
 .site-wrapper {
-  height: 100vh;
+  min-height: 100vh;
+  height: auto;
   display: grid;
   grid-template-rows: auto 1fr auto;
   padding: 1rem 1.4rem;
@@ -58,7 +58,7 @@ html, body {
 
 .main-layout {
   min-height: 0;
-  overflow: hidden;
+
 }
 .main-grid {
   display: grid;
@@ -66,7 +66,6 @@ html, body {
   grid-template-rows: 1fr 1fr;
   gap: .7rem;
   min-height: 0;
-  overflow: hidden;
 }
 
 .card-panel.hero {
@@ -82,7 +81,38 @@ html, body {
   padding: .9rem 1rem;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+}
+
+/* Variación para los panels secundarios (tarjetas a la derecha) */
+.card-panel.side {
+  padding: .75rem;
+  border-radius: 6px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: .5rem;
+}
+
+.card-panel.side .section-title {
+  font-size: .95rem;
+  margin-bottom: .25rem;
+}
+
+.card-panel.side .feature-list li {
+  padding-left: 1.15rem;
+}
+
+/* Pequeñas tarjetas tipo 'panel' dentro de los grids derechos */
+.side-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .6rem;
+}
+
+/* Ajustes visuales para listas y etiquetas de los panels */
+.card-panel .eyebrow {
+  letter-spacing: .14em;
 }
 
 .eyebrow {
@@ -206,12 +236,10 @@ p.body-text {
     border: 1px solid var(--col-border);
     border-left: 3px solid var(--col-accent);
     border-radius: 4px;
-    overflow: hidden;
 }
 
 .gallery-item {
     position: relative;
-    overflow: hidden;
     border: 1px solid var(--col-border);
     border-radius: 3px;
     background: var(--bg);
@@ -235,6 +263,27 @@ p.body-text {
 .gallery-item:hover img {
     transform: scale(1.06);
     filter: saturate(1) brightness(1);
+}
+
+/* Carousel overlay (main page) — show caption on hover */
+.carousel .overlay {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  background: linear-gradient(transparent, rgba(40,44,32,.9));
+  padding: .5rem;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.carousel-item:hover .overlay,
+.carousel-item:focus-within .overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+.carousel .overlay-title {
+  color: var(--col-title);
+  font-weight: 700;
+  font-size: .9rem;
 }
 
 .img-label {
@@ -266,12 +315,27 @@ p.body-text {
 
 .site-footer {
   border-top: 1px solid var(--col-border);
-  padding-top: .55rem;
+  padding: .6rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  background: transparent;
 }
 .footer-text {
-  font-size: .6rem;
+  font-size: .65rem;
   color: var(--col-muted);
   letter-spacing: .04em;
+}
+
+/* Footer layout for small screens: center content and stack */
+@media (max-width: 576px) {
+  .site-footer {
+    flex-direction: column;
+    text-align: center;
+    gap: .35rem;
+    padding: .65rem .6rem;
+  }
 }
 
 .status-dot {
@@ -294,8 +358,6 @@ p.body-text {
   html,
   body {
     height: auto;
-    overflow-y: auto;
-    overflow-x: hidden;
   }
 
   .site-wrapper {
@@ -388,11 +450,6 @@ p.body-text {
     width: 100%;
     text-align: center;
     margin-bottom: .4rem;
-  }
-
-  /* Footer */
-  .footer-text {
-    text-align: center;
   }
 }
 

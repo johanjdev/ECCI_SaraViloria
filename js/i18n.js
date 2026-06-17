@@ -39,6 +39,8 @@ const translations = {
     colorBlue: 'Azul — Confianza, calma, tecnología',
     colorGreen: 'Verde — Éxito, naturaleza, aprobación',
     galleryExamples: '10 ejemplos',
+    galleryPageTitle: 'Galería dinámica',
+    galleryPageIntro: 'Interactúa con cada imagen para ver el título y la descripción dentro del modal.',
     imgLabel: 'comentario',
     footerText: '© 2026 Johan Jimenez',
     backLink: 'volver',
@@ -124,6 +126,8 @@ const translations = {
     colorBlue: 'Blue — Trust, calm, technology',
     colorGreen: 'Green — Success, nature, approval',
     galleryExamples: '10 examples',
+    galleryPageTitle: 'Dynamic gallery',
+    galleryPageIntro: 'Interact with each image to view the title and description inside the modal.',
     imgLabel: 'comment',
     footerText: '© 2026 Johan Jimenez',
     backLink: 'back',
@@ -183,21 +187,37 @@ function setLanguage(lang) {
   titleElements.forEach((element) => {
     const key = element.dataset.i18nTitle;
     if (!translations[lang] || !translations[lang][key]) return;
-    element.dataset.title = translations[lang][key];
+    const val = translations[lang][key];
+    element.dataset.title = val;
+
+    // If the element wraps an image (gallery item), update its caption element instead
+    if (element.querySelector && element.querySelector('img')) {
+      const caption = element.querySelector('.overlay-title') || element.querySelector('.img-label');
+      if (caption) caption.innerHTML = val;
+    } else {
+      element.innerHTML = val;
+    }
   });
 
   const descElements = document.querySelectorAll('[data-i18n-desc]');
   descElements.forEach((element) => {
     const key = element.dataset.i18nDesc;
     if (!translations[lang] || !translations[lang][key]) return;
-    element.dataset.desc = translations[lang][key];
+    const val = translations[lang][key];
+    element.dataset.desc = val;
+    if (element.querySelector && element.querySelector('img')) {
+      const caption = element.querySelector('.img-label') || element.querySelector('.overlay-desc');
+      if (caption) caption.innerHTML = val;
+    } else {
+      if (!element.dataset.noInner) element.innerHTML = val;
+    }
   });
 
-  const button = document.querySelector('.lang-toggle');
-  if (button) {
+  const buttons = document.querySelectorAll('.lang-toggle');
+  buttons.forEach((button) => {
     button.textContent = lang === 'es' ? 'EN' : 'ES';
     button.setAttribute('aria-label', lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
-  }
+  });
 
   document.documentElement.lang = lang;
   localStorage.setItem('siteLang', lang);
@@ -205,14 +225,38 @@ function setLanguage(lang) {
 
 function initLanguageToggle() {
   const savedLang = localStorage.getItem('siteLang');
-  const initialLang = savedLang === 'en' ? 'en' : 'es';
+  const htmlLang = document.documentElement.lang;
+  let initialLang = savedLang || htmlLang || 'es';
+  if (!['es', 'en'].includes(initialLang)) {
+    initialLang = 'es';
+  }
   setLanguage(initialLang);
 
-  const button = document.querySelector('.lang-toggle');
-  if (button) {
+  const buttons = document.querySelectorAll('.lang-toggle');
+  buttons.forEach((button) => {
     button.addEventListener('click', () => {
       const newLang = document.documentElement.lang === 'en' ? 'es' : 'en';
-      setLanguage(newLang);
+      const langModalElement = document.getElementById('langModal');
+      if (!langModalElement || typeof bootstrap === 'undefined') return;
+
+      const langModal = new bootstrap.Modal(langModalElement);
+      const confirmBtn = document.getElementById('confirmLangBtn');
+      if (confirmBtn) {
+        confirmBtn.dataset.newLang = newLang;
+      }
+      langModal.show();
+    });
+  });
+
+  // handle confirm button if present
+  const confirmBtnGlobal = document.getElementById('confirmLangBtn');
+  if (confirmBtnGlobal) {
+    confirmBtnGlobal.addEventListener('click', (e) => {
+      const newLang = e.currentTarget.dataset.newLang;
+      if (newLang) setLanguage(newLang);
+      const modalEl = document.getElementById('langModal');
+      const m = bootstrap.Modal.getInstance(modalEl);
+      if (m) m.hide();
     });
   }
 }

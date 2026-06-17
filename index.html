@@ -63,19 +63,20 @@
           </div>
         </div>
 
-        <div class="card-panel">
+        <div class="card-panel side">
           <div>
             <p class="eyebrow text-uppercase" data-i18n="objectiveEyebrow">Objetivo del sitio</p>
             <h2 class="section-title" data-i18n="objectiveTitle">Objetivos</h2>
 
             <ul class="list-unstyled feature-list mt-2">
-              <li data-i18n="objective1"><strong>1.</strong> — exponer desde el desarrollo de software la charla dada por Sara Viloria</li>
-              <li data-i18n="objective2"><strong>2.</strong> — promover la interaccion con los usuarios mediante formularios, comentarios o secciones de preguntas frecuentes</li>
+              <li data-i18n="objective1"><strong>1.</strong> — Mostrar cómo el color orienta decisiones de UI y arquitectura de información.</li>
+              <li data-i18n="objective2"><strong>2.</strong> — Fomentar la interacción con ejemplos visuales y herramientas de diseño.</li>
+              <li><strong>3.</strong> — Documentar prácticas de contraste, legibilidad y navegación clara.</li>
             </ul>
           </div>
         </div>
 
-        <div class="card-panel">
+        <div class="card-panel side">
           <div>
             <p class="eyebrow text-uppercase" data-i18n="impactEyebrow">Impacto en UX</p>
             <h2 class="section-title" data-i18n="impactTitle">Color y comportamiento</h2>
@@ -126,16 +127,20 @@
           </div>
         </div>
 
-        <div class="card-panel">
+        <div class="card-panel side">
           <div>
             <p class="eyebrow text-uppercase" data-i18n="harmonyEyebrow">Armonías de Color</p>
             <h2 class="section-title" data-i18n="harmonyTitle">Relaciones cromáticas</h2>
 
             <ul class="list-unstyled feature-list mt-2">
-              <li data-i18n="harmony1"><strong>Complementarios</strong> — Colores opuestos en la rueda</li>
-              <li data-i18n="harmony2"><strong>Análogos</strong> — 3 colores adyacentes, armonía suave</li>
-              <li data-i18n="harmony3"><strong>Triádicos</strong> — Triángulo equilátero, alto contraste</li>
-              <li data-i18n="harmony4"><strong>Split-comp.</strong> — Variante suavizada del complementario</li>
+              <li data-i18n="harmony1"><strong>Complementarios</strong> — Colores opuestos para un contraste fuerte y reconocido.
+              </li>
+              <li data-i18n="harmony2"><strong>Análogos</strong> — Tres tonos cercanos para interfaces suaves y coherentes.
+              </li>
+              <li data-i18n="harmony3"><strong>Triádicos</strong> — Equilibrio con contraste vibrante en llamadas a la acción.
+              </li>
+              <li data-i18n="harmony4"><strong>Split-comp.</strong> — Contraste controlado con una paleta más tranquila.
+              </li>
             </ul>
           </div>
         </div>
@@ -165,93 +170,86 @@
             </span>
         </div>
 
-        <div class="row g-1">
-
-            <div class="col-12">
-                <div class="gallery-item gallery-large" data-i18n-title="gallery1Title" data-i18n-desc="gallery1Desc">
-                    <img src="./img/arte.jpg" alt="" loading="lazy">
-                    <span class="img-label" data-i18n="imgLabel">comentario</span>
-                </div>
+        <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="./img/arte.jpg" class="d-block w-100" alt="" loading="lazy">
+              <div class="overlay"><div class="overlay-title" data-i18n-title="gallery1Title">Teoría del color</div></div>
             </div>
-
-            <div class="col-6">
-                <div class="gallery-item" data-i18n-title="gallery2Title" data-i18n-desc="gallery2Desc">
-                    <img src="./img/color.jpg" alt="" loading="lazy">
-                    <span class="img-label" data-i18n="imgLabel">comentario</span>
-                </div>
+            <div class="carousel-item">
+              <img src="./img/color.jpg" class="d-block w-100" alt="" loading="lazy">
+              <div class="overlay"><div class="overlay-title" data-i18n-title="gallery2Title">Color</div></div>
             </div>
-
-            <div class="col-6">
-                <div class="gallery-item" data-i18n-title="gallery3Title" data-i18n-desc="gallery3Desc">
-                    <img src="./img/contraste.jpg" alt="" loading="lazy">
-                    <span class="img-label" data-i18n="imgLabel">comentario</span>
-                </div>
+            <div class="carousel-item">
+              <img src="./img/contraste.jpg" class="d-block w-100" alt="" loading="lazy">
+              <div class="overlay"><div class="overlay-title" data-i18n-title="gallery3Title">Contraste</div></div>
             </div>
-
-            <div class="col-6">
-                <div class="gallery-item" data-i18n-title="gallery4Title" data-i18n-desc="gallery4Desc">
-                    <img src="./img/efectovisual.jpg" alt="" loading="lazy">
-                    <span class="img-label" data-i18n="imgLabel">comentario</span>
-                </div>
+            <div class="carousel-item">
+              <img src="./img/efectovisual.jpg" class="d-block w-100" alt="" loading="lazy">
+              <div class="overlay"><div class="overlay-title" data-i18n-title="gallery4Title">Efecto visual</div></div>
             </div>
-
-            <div class="col-6">
-                <div class="gallery-item" data-i18n-title="gallery5Title" data-i18n-desc="gallery5Desc">
-                    <img src="./img/morado.jpg" alt="" loading="lazy">
-                    <span class="img-label" data-i18n="imgLabel">comentario</span>
-                </div>
+            <div class="carousel-item">
+              <img src="./img/morado.jpg" class="d-block w-100" alt="" loading="lazy">
+              <div class="overlay"><div class="overlay-title" data-i18n-title="gallery5Title">Morado</div></div>
             </div>
-
-            <div class="col-6">
-                <div class="gallery-item">
-                    <img src="./img/muñeco.jpg" alt="" loading="lazy">
-                    <span class="img-label">comentario</span>
-                </div>
+            <div class="carousel-item">
+              <img src="./img/naturaleza.jpg" class="d-block w-100" alt="" loading="lazy">
+              <div class="overlay"><div class="overlay-title" data-i18n-title="gallery6Title">Naturaleza</div></div>
             </div>
-
-            <div class="col-6">
-                <div class="gallery-item" data-i18n-title="gallery6Title" data-i18n-desc="gallery6Desc">
-                    <img src="./img/naturaleza.jpg" alt="" loading="lazy">
-                    <span class="img-label" data-i18n="imgLabel">comentario</span>
-                </div>
+            <div class="carousel-item">
+              <img src="./img/parejas.jpg" class="d-block w-100" alt="" loading="lazy">
+              <div class="overlay"><div class="overlay-title" data-i18n-title="gallery7Title">Relaciones visuales</div></div>
             </div>
-
-            <div class="col-6">
-                <div class="gallery-item" data-i18n-title="gallery7Title" data-i18n-desc="gallery7Desc">
-                    <img src="./img/parejas.jpg" alt="" loading="lazy">
-                    <span class="img-label" data-i18n="imgLabel">comentario</span>
-                </div>
+            <div class="carousel-item">
+              <img src="./img/rueda1.jpg" class="d-block w-100" alt="" loading="lazy">
+              <div class="overlay"><div class="overlay-title" data-i18n-title="gallery8Title">Rueda cromática</div></div>
             </div>
-
-            <div class="col-6">
-                <div class="gallery-item" data-i18n-title="gallery8Title" data-i18n-desc="gallery8Desc">
-                    <img src="./img/rueda1.jpg" alt="" loading="lazy">
-                    <span class="img-label" data-i18n="imgLabel">comentario</span>
-                </div>
+            <div class="carousel-item">
+              <img src="./img/tonosnegros.jpg" class="d-block w-100" alt="" loading="lazy">
+              <div class="overlay"><div class="overlay-title" data-i18n-title="gallery9Title">Tonos oscuros</div></div>
             </div>
-
-            <div class="col-12">
-                <div class="gallery-item" data-i18n-title="gallery9Title" data-i18n-desc="gallery9Desc">
-                    <img src="./img/tonosnegros.jpg" alt="" loading="lazy">
-                    <span class="img-label" data-i18n="imgLabel">comentario</span>
-                </div>
-            </div>
-
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+          </button>
         </div>
-
       </aside>
 
     </div>
   </div>
 
-  <footer class="site-footer d-flex justify-content-between align-items-center px-3">
+  <footer class="site-footer d-flex justify-content-between">
     <span class="footer-text" data-i18n="footerText">© 2026 Johan Jimenez</span>
   </footer>
 </div>
 
+  <!-- Language confirmation modal -->
+  <div class="modal fade" id="langModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+      <div class="modal-content" style="background:var(--bg-card); color:var(--col-body); border:1px solid var(--col-border);">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">Confirmar cambio de idioma</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0">¿Deseas cambiar el idioma de la interfaz?</p>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancelar</button>
+          <button id="confirmLangBtn" type="button" class="btn btn-lime btn-sm">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-<script src="./js/i18n.js"></script>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="./js/i18n.js"></script>
 
 </body>
 </html>
